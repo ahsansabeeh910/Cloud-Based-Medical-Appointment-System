@@ -1,4 +1,4 @@
-import { FiCalendar, FiClock, FiFileText } from 'react-icons/fi';
+import { FiCalendar, FiClock, FiFileText, FiVideo } from 'react-icons/fi';
 import './AppointmentCard.css';
 
 export default function AppointmentCard({ appointment, role = 'patient', onAction, index = 0 }) {
@@ -106,6 +106,16 @@ export default function AppointmentCard({ appointment, role = 'patient', onActio
                 Reject
               </button>
             </>
+          )}
+          {status === 'approved' && (
+            <button
+              className="btn btn-secondary btn-sm"
+              style={{ background: 'linear-gradient(135deg, #10b981, #0ea5e9)', border: 'none', color: '#fff' }}
+              onClick={() => onAction('join_video', appointment._id || appointment.id, appointment)}
+            >
+              <FiVideo size={14} style={{ marginRight: '5px', verticalAlign: 'middle' }} />
+              Join Video Call
+            </button>
           )}
           {role === 'doctor' && status === 'approved' && (
             <button className="btn btn-primary btn-sm" onClick={() => onAction('completed', appointment._id || appointment.id)}>

@@ -8,6 +8,7 @@ import {
 import StatsCard from '../components/StatsCard';
 import AppointmentCard from '../components/AppointmentCard';
 import DigitalPrescriptionModal from '../components/DigitalPrescriptionModal';
+import VideoCallModal from '../components/VideoCallModal';
 import { getAppointments, getProfile, updateDoctorProfile } from '../services/api';
 import { toast } from 'react-toastify';
 import './PatientDashboard.css';
@@ -33,6 +34,7 @@ export default function DoctorDashboard() {
   const [doctorProfileId, setDoctorProfileId] = useState(user?.doctorProfile?._id || null);
   const [togglingStatus, setTogglingStatus] = useState(false);
   const [rxModalAppointment, setRxModalAppointment] = useState(null);
+  const [videoCallAppointment, setVideoCallAppointment] = useState(null);
 
   useEffect(() => {
     fetchAppointments();
@@ -94,6 +96,10 @@ export default function DoctorDashboard() {
   const totalPatients = new Set(appointments.map(a => a.patientName || a.patient?.name)).size;
 
   const handleAction = async (action, id, file = null) => {
+    if (action === 'join_video') {
+      setVideoCallAppointment(file);
+      return;
+    }
     if (action === 'write_prescription') {
       setRxModalAppointment(file);
       return;
@@ -264,6 +270,18 @@ export default function DoctorDashboard() {
             appointment={rxModalAppointment}
             onClose={() => setRxModalAppointment(null)}
             onSuccess={fetchAppointments}
+          />
+        )}
+        {videoCallAppointment && (
+          <VideoCallModal
+            appointment={videoCallAppointment}
+            userName={user?.name}
+            role="doctor"
+            onClose={() => setVideoCallAppointment(null)}
+            onOpenPrescription={(apt) => {
+              setVideoCallAppointment(null);
+              setRxModalAppointment(apt);
+            }}
           />
         )}
       </div>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { FiSearch, FiUserX } from 'react-icons/fi';
 import DoctorCard from '../components/DoctorCard';
+import AISymptomChecker from '../components/AISymptomChecker';
 import LoadingSkeleton from '../components/LoadingSkeleton';
 import { getDoctors } from '../services/api';
 import './DoctorSearch.css';
@@ -90,8 +91,13 @@ export default function DoctorSearch() {
           <h1>
             Find Your <span className="gradient-text">Doctor</span>
           </h1>
-          <p>Search from our network of 1,200+ verified medical professionals</p>
+          <p>Search from our network of 1,200+ verified medical professionals or use AI Symptom Triage</p>
         </div>
+
+        <AISymptomChecker
+          doctors={doctors}
+          onSelectSpecialization={(spec) => setSpecialization(spec)}
+        />
 
         <div className="doctor-search-bar animate-fadeInUp" style={{ animationDelay: '0.1s', animationFillMode: 'both' }}>
           <div className="doctor-search-input-wrap">

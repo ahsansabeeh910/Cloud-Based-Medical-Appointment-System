@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import AppointmentCard from '../components/AppointmentCard';
 import DigitalPrescriptionModal from '../components/DigitalPrescriptionModal';
+import VideoCallModal from '../components/VideoCallModal';
 import LoadingSkeleton from '../components/LoadingSkeleton';
 import { getAppointments, updateAppointment } from '../services/api';
 import { toast } from 'react-toastify';
@@ -38,6 +39,7 @@ export default function AppointmentHistory() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('all');
   const [rxModalAppointment, setRxModalAppointment] = useState(null);
+  const [videoCallAppointment, setVideoCallAppointment] = useState(null);
 
   useEffect(() => {
     fetchAppointments();
@@ -58,6 +60,10 @@ export default function AppointmentHistory() {
     : appointments.filter(a => a.status === activeTab);
 
   const handleAction = async (action, id, file = null) => {
+    if (action === 'join_video') {
+      setVideoCallAppointment(file);
+      return;
+    }
     if (action === 'write_prescription') {
       setRxModalAppointment(file);
       return;
@@ -173,6 +179,22 @@ export default function AppointmentHistory() {
             appointment={rxModalAppointment}
             onClose={() => setRxModalAppointment(null)}
             onSuccess={fetchAppointments}
+          />
+        )}
+        {videoCallAppointment && (
+          <VideoCallModal
+            appointment={videoCallAppointment}
+            userName={user?.name}
+            role={role}
+            onClose={() => setVideoCallAppointment(null)}
+            onOpenPrescription={
+              role === 'doctor'
+                ? (apt) => {
+                    setVideoCallAppointment(null);
+                    setRxModalAppointment(apt);
+                  }
+                : undefined
+            }
           />
         )}
       </div>

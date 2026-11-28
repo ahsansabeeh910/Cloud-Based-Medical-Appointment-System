@@ -7,6 +7,7 @@ import {
 } from 'react-icons/fi';
 import StatsCard from '../components/StatsCard';
 import AppointmentCard from '../components/AppointmentCard';
+import VideoCallModal from '../components/VideoCallModal';
 import { getAppointments, updateAppointment } from '../services/api';
 import { toast } from 'react-toastify';
 import './PatientDashboard.css';
@@ -24,6 +25,7 @@ export default function PatientDashboard() {
   const navigate = useNavigate();
   const [appointments, setAppointments] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [videoCallAppointment, setVideoCallAppointment] = useState(null);
 
   useEffect(() => {
     fetchAppointments();
@@ -50,7 +52,11 @@ export default function PatientDashboard() {
   const completed = appointments.filter(a => a.status === 'completed');
   const total = appointments.length;
 
-  const handleAction = async (action, id) => {
+  const handleAction = async (action, id, payload = null) => {
+    if (action === 'join_video') {
+      setVideoCallAppointment(payload);
+      return;
+    }
     if (action === 'cancelled') {
       try {
         await updateAppointment(id, { status: 'cancelled' });
@@ -137,6 +143,14 @@ export default function PatientDashboard() {
             </div>
           </div>
         </div>
+        {videoCallAppointment && (
+          <VideoCallModal
+            appointment={videoCallAppointment}
+            userName={user?.name}
+            role="patient"
+            onClose={() => setVideoCallAppointment(null)}
+          />
+        )}
       </div>
     </div>
   );
