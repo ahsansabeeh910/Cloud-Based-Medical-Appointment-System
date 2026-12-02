@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { getProfile, updateProfile, updateDoctorProfile } from '../services/api';
 import { toast } from 'react-toastify';
+import HealthVaultSection from '../components/HealthVaultSection';
 import {
   FiUser, FiMail, FiPhone, FiSave, FiShield,
   FiEdit3, FiLock, FiCalendar, FiAward, FiMapPin, FiBriefcase, FiClock, FiHeart
@@ -380,6 +381,9 @@ export default function Profile() {
                 )}
               </div>
             )}
+
+            {/* ABDM Health Vault, Longitudinal Vitals Trends, S3 Lab Reports & Consent */}
+            {user?.role === 'patient' && <HealthVaultSection />}
 
             {/* Doctor-specific fields */}
             {isDoctor && (

@@ -149,9 +149,27 @@ export default function AppointmentCard({ appointment, role = 'patient', onActio
               </button>
             </>
           )}
+          {role === 'doctor' && (status === 'pending' || status === 'approved' || status === 'completed') && (
+            <button
+              className="btn btn-outline btn-sm"
+              style={{ borderColor: 'rgba(16, 185, 129, 0.5)', color: '#10b981' }}
+              onClick={() => onAction('view_vault', appointment._id || appointment.id, appointment)}
+            >
+              🧪 ABDM Lab Vault
+            </button>
+          )}
           {role === 'patient' && (status === 'pending' || status === 'approved') && (
             <button className="btn btn-outline btn-sm" onClick={() => onAction('cancelled', appointment._id || appointment.id)}>
               Cancel
+            </button>
+          )}
+          {role === 'patient' && status === 'completed' && (
+            <button
+              className="btn btn-outline btn-sm"
+              style={{ borderColor: 'rgba(245, 158, 11, 0.5)', color: '#fbbf24' }}
+              onClick={() => onAction('rate_doctor', appointment._id || appointment.id, appointment)}
+            >
+              ⭐ Rate Doctor
             </button>
           )}
           {status === 'completed' && (

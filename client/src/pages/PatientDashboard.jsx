@@ -8,6 +8,7 @@ import {
 import StatsCard from '../components/StatsCard';
 import AppointmentCard from '../components/AppointmentCard';
 import VideoCallModal from '../components/VideoCallModal';
+import ReviewModal from '../components/ReviewModal';
 import { getAppointments, updateAppointment } from '../services/api';
 import { toast } from 'react-toastify';
 import './PatientDashboard.css';
@@ -26,6 +27,7 @@ export default function PatientDashboard() {
   const [appointments, setAppointments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [videoCallAppointment, setVideoCallAppointment] = useState(null);
+  const [reviewAppointment, setReviewAppointment] = useState(null);
 
   useEffect(() => {
     fetchAppointments();
@@ -55,6 +57,10 @@ export default function PatientDashboard() {
   const handleAction = async (action, id, payload = null) => {
     if (action === 'join_video') {
       setVideoCallAppointment(payload);
+      return;
+    }
+    if (action === 'rate_doctor') {
+      setReviewAppointment(payload);
       return;
     }
     if (action === 'cancelled') {
@@ -149,6 +155,13 @@ export default function PatientDashboard() {
             userName={user?.name}
             role="patient"
             onClose={() => setVideoCallAppointment(null)}
+          />
+        )}
+        {reviewAppointment && (
+          <ReviewModal
+            appointment={reviewAppointment}
+            onClose={() => setReviewAppointment(null)}
+            onSuccess={fetchAppointments}
           />
         )}
       </div>

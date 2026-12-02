@@ -57,6 +57,30 @@ const userSchema = new mongoose.Schema(
       weight: { type: String, default: '' },
       emergencyContact: { type: String, default: '' },
     },
+    healthId: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    vitalsLog: [
+      {
+        recordedAt: { type: Date, default: Date.now },
+        systolic: { type: Number },
+        diastolic: { type: Number },
+        heartRate: { type: Number },
+        bloodSugar: { type: Number },
+        weight: { type: Number },
+        spO2: { type: Number },
+      },
+    ],
+    consentGrantedDoctors: [
+      {
+        doctorUserId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+        doctorName: { type: String, default: '' },
+        specialization: { type: String, default: '' },
+        grantedAt: { type: Date, default: Date.now },
+      },
+    ],
     createdAt: {
       type: Date,
       default: Date.now,

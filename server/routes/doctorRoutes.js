@@ -6,6 +6,7 @@ const {
   getAvailableSlots,
   updateDoctorProfile,
 } = require('../controllers/doctorController');
+const { createDoctorReview, getDoctorReviews } = require('../controllers/reviewController');
 const { protect, authorize } = require('../middleware/authMiddleware');
 
 /**
@@ -35,5 +36,12 @@ router.get('/:id/slots', getAvailableSlots);
  * @access  Private (Doctor only)
  */
 router.put('/:id', protect, authorize('doctor'), updateDoctorProfile);
+
+/**
+ * @route   GET /api/doctors/:id/reviews & POST /api/doctors/:id/reviews
+ * @desc    Get or submit verified post-visit reviews
+ */
+router.get('/:id/reviews', getDoctorReviews);
+router.post('/:id/reviews', protect, authorize('patient'), createDoctorReview);
 
 module.exports = router;

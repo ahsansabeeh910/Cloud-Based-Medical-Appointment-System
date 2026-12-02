@@ -77,4 +77,32 @@ export const getSystemStats = () => API.get('/admin/stats');
 export const getAllUsers = () => API.get('/admin/users');
 export const deleteUser = (id) => API.delete(`/admin/users/${id}`);
 
+// Health Vault (ABDM Consent, Longitudinal Vitals, S3 Lab Reports & FHIR Export)
+export const getMyHealthVault = () => API.get('/health-vault/my-vault');
+export const logVitalsReading = (data) => API.post('/health-vault/vitals', data);
+export const uploadLabReport = async (formData) => {
+  const token = localStorage.getItem('token');
+  const res = await fetch((import.meta.env.VITE_API_URL || '/api') + '/health-vault/lab-reports', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: formData,
+  });
+  const json = await res.json();
+  if (!res.ok) {
+    const error = new Error(json.message || 'Lab report upload failed');
+    error.response = { data: json };
+    throw error;
+  }
+  return { data: json };
+};
+export const downloadLabReport = (id) => API.get(`/health-vault/lab-reports/${id}/download`);
+export const deleteLabReport = (id) => API.delete(`/health-vault/lab-reports/${id}`);
+export const toggleDoctorConsent = (data) => API.post('/health-vault/consent', data);
+export const exportFhirRecord = () => API.get('/health-vault/fhir-export');
+export const getPatientVaultForDoctor = (patientId) => API.get(`/health-vault/patient/${patientId}`);
+
+// Verified Post-Visit Reviews
+export const submitDoctorReview = (doctorId, data) => API.post(`/doctors/${doctorId}/reviews`, data);
+export const getDoctorReviews = (doctorId) => API.get(`/doctors/${doctorId}/reviews`);
+
 export default API;

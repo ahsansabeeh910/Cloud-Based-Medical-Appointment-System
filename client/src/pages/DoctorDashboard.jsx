@@ -9,6 +9,7 @@ import StatsCard from '../components/StatsCard';
 import AppointmentCard from '../components/AppointmentCard';
 import DigitalPrescriptionModal from '../components/DigitalPrescriptionModal';
 import VideoCallModal from '../components/VideoCallModal';
+import PatientVaultModal from '../components/PatientVaultModal';
 import { getAppointments, getProfile, updateDoctorProfile } from '../services/api';
 import { toast } from 'react-toastify';
 import './PatientDashboard.css';
@@ -35,6 +36,7 @@ export default function DoctorDashboard() {
   const [togglingStatus, setTogglingStatus] = useState(false);
   const [rxModalAppointment, setRxModalAppointment] = useState(null);
   const [videoCallAppointment, setVideoCallAppointment] = useState(null);
+  const [vaultAppointment, setVaultAppointment] = useState(null);
 
   useEffect(() => {
     fetchAppointments();
@@ -98,6 +100,10 @@ export default function DoctorDashboard() {
   const handleAction = async (action, id, file = null) => {
     if (action === 'join_video') {
       setVideoCallAppointment(file);
+      return;
+    }
+    if (action === 'view_vault') {
+      setVaultAppointment(file);
       return;
     }
     if (action === 'write_prescription') {
@@ -282,6 +288,12 @@ export default function DoctorDashboard() {
               setVideoCallAppointment(null);
               setRxModalAppointment(apt);
             }}
+          />
+        )}
+        {vaultAppointment && (
+          <PatientVaultModal
+            appointment={vaultAppointment}
+            onClose={() => setVaultAppointment(null)}
           />
         )}
       </div>

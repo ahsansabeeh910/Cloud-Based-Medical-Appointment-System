@@ -3,6 +3,8 @@ import { useAuth } from '../context/AuthContext';
 import AppointmentCard from '../components/AppointmentCard';
 import DigitalPrescriptionModal from '../components/DigitalPrescriptionModal';
 import VideoCallModal from '../components/VideoCallModal';
+import PatientVaultModal from '../components/PatientVaultModal';
+import ReviewModal from '../components/ReviewModal';
 import LoadingSkeleton from '../components/LoadingSkeleton';
 import { getAppointments, updateAppointment } from '../services/api';
 import { toast } from 'react-toastify';
@@ -40,6 +42,8 @@ export default function AppointmentHistory() {
   const [activeTab, setActiveTab] = useState('all');
   const [rxModalAppointment, setRxModalAppointment] = useState(null);
   const [videoCallAppointment, setVideoCallAppointment] = useState(null);
+  const [vaultAppointment, setVaultAppointment] = useState(null);
+  const [reviewAppointment, setReviewAppointment] = useState(null);
 
   useEffect(() => {
     fetchAppointments();
@@ -62,6 +66,14 @@ export default function AppointmentHistory() {
   const handleAction = async (action, id, file = null) => {
     if (action === 'join_video') {
       setVideoCallAppointment(file);
+      return;
+    }
+    if (action === 'view_vault') {
+      setVaultAppointment(file);
+      return;
+    }
+    if (action === 'rate_doctor') {
+      setReviewAppointment(file);
       return;
     }
     if (action === 'write_prescription') {
@@ -195,6 +207,19 @@ export default function AppointmentHistory() {
                   }
                 : undefined
             }
+          />
+        )}
+        {vaultAppointment && (
+          <PatientVaultModal
+            appointment={vaultAppointment}
+            onClose={() => setVaultAppointment(null)}
+          />
+        )}
+        {reviewAppointment && (
+          <ReviewModal
+            appointment={reviewAppointment}
+            onClose={() => setReviewAppointment(null)}
+            onSuccess={fetchAppointments}
           />
         )}
       </div>
