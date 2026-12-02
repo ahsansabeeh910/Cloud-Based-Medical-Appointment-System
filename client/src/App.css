@@ -154,7 +154,7 @@
   right: -20%;
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, rgba(255,255,255,0.1), transparent 70%);
+  background: radial-gradient(circle, var(--surface-border), transparent 70%);
   border-radius: 50%;
 }
 

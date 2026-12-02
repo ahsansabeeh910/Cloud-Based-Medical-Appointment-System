@@ -34,7 +34,7 @@
 .register-bg .hero-orb-2 {
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, #6366f1, transparent 70%);
+  background: radial-gradient(circle, #0891B2, transparent 70%);
   bottom: -100px;
   right: -100px;
   animation: blobMove 25s ease-in-out infinite reverse;
@@ -68,7 +68,7 @@
 /* Role Toggle */
 .role-toggle {
   display: flex;
-  background: rgba(255,255,255,0.04);
+  background: var(--surface-active);
   border: 1px solid var(--surface-border);
   border-radius: var(--radius-lg);
   padding: 4px;
@@ -125,7 +125,7 @@
   flex-direction: column;
   gap: var(--space-4);
   padding: var(--space-4);
-  background: rgba(255,255,255,0.02);
+  background: var(--surface-subtle);
   border: 1px solid var(--surface-border);
   border-radius: var(--radius-lg);
   animation: fadeInUp 0.3s ease-out;
@@ -176,7 +176,7 @@
   flex: 1;
   height: 3px;
   border-radius: 2px;
-  background: rgba(255,255,255,0.08);
+  background: var(--surface-border);
   transition: background var(--transition-fast);
 }
 

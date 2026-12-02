@@ -84,7 +84,7 @@
   width: 100%;
   font-size: var(--font-sm);
   color: var(--text-secondary);
-  background: rgba(255,255,255,0.02);
+  background: var(--surface-subtle);
   padding: var(--space-3);
   border-radius: var(--radius-md);
   border: 1px solid var(--surface-border);

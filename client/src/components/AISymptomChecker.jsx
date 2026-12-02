@@ -135,10 +135,10 @@ export default function AISymptomChecker({ doctors = [], onSelectSpecialization 
     }
 
     const urgencyLevel = isEmergency
-      ? { label: 'HIGH PRIORITY / URGENT', color: '#ef4444', bg: 'rgba(239, 68, 68, 0.14)' }
+      ? { label: 'HIGH PRIORITY / URGENT', color: 'var(--error)', bg: 'var(--error-bg)' }
       : severity === 'moderate'
-      ? { label: 'MODERATE — CONSULT WITHIN 24–48 HRS', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.14)' }
-      : { label: 'ROUTINE OUTPATIENT CONSULTATION', color: '#10b981', bg: 'rgba(16, 185, 129, 0.14)' };
+      ? { label: 'MODERATE — CONSULT WITHIN 24–48 HRS', color: 'var(--warning)', bg: 'var(--warning-bg)' }
+      : { label: 'ROUTINE OUTPATIENT CONSULTATION', color: 'var(--success)', bg: 'var(--success-bg)' };
 
     const rootWord = bestMatch.specialization.toLowerCase().split(' ')[0].substring(0, 6);
     const matchingAvailableDoctors = doctors.filter((d) => {
@@ -165,8 +165,9 @@ export default function AISymptomChecker({ doctors = [], onSelectSpecialization 
       style={{
         padding: '24px 28px',
         marginBottom: '28px',
-        border: '1px solid rgba(14, 165, 233, 0.35)',
-        background: 'linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(99, 102, 241, 0.08))',
+        border: '1.5px solid var(--primary)',
+        background: 'var(--surface)',
+        boxShadow: 'var(--shadow-md)',
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '14px' }}>
@@ -219,8 +220,10 @@ export default function AISymptomChecker({ doctors = [], onSelectSpecialization 
             style={{
               fontSize: '0.78rem',
               padding: '4px 10px',
-              border: '1px solid rgba(255,255,255,0.12)',
+              border: '1px solid var(--surface-border)',
               borderRadius: '999px',
+              background: 'var(--surface-subtle)',
+              color: 'var(--text-primary)',
             }}
             onClick={() => {
               setSymptomText(chip);
@@ -277,8 +280,9 @@ export default function AISymptomChecker({ doctors = [], onSelectSpecialization 
             marginTop: '18px',
             padding: '18px 20px',
             borderRadius: '12px',
-            background: 'rgba(15, 23, 42, 0.65)',
-            border: '1px solid rgba(255, 255, 255, 0.12)',
+            background: 'var(--surface-subtle)',
+            border: '1px solid var(--surface-border)',
+            color: 'var(--text-primary)',
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '12px' }}>

@@ -18,8 +18,8 @@ export default function VideoCallModal({ appointment, userName, role = 'patient'
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(15, 23, 42, 0.88)',
-        backdropFilter: 'blur(8px)',
+        background: 'var(--modal-backdrop)',
+        backdropFilter: 'blur(6px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -36,15 +36,17 @@ export default function VideoCallModal({ appointment, userName, role = 'patient'
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
-          border: '1px solid rgba(14, 165, 233, 0.4)',
+          border: '1.5px solid var(--primary)',
+          background: 'var(--surface)',
+          boxShadow: 'var(--shadow-xl)',
         }}
       >
         {/* Top Telemedicine Header Bar */}
         <div
           style={{
             padding: '14px 20px',
-            background: 'rgba(15, 23, 42, 0.9)',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+            background: 'var(--bg-secondary)',
+            borderBottom: '1px solid var(--surface-border)',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',

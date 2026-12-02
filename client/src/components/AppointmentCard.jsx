@@ -1,4 +1,4 @@
-import { FiCalendar, FiClock, FiFileText, FiVideo } from 'react-icons/fi';
+import { FiCalendar, FiClock, FiFileText, FiVideo, FiHeart, FiEdit3, FiShield, FiStar, FiUpload } from 'react-icons/fi';
 import './AppointmentCard.css';
 
 export default function AppointmentCard({ appointment, role = 'patient', onAction, index = 0 }) {
@@ -19,10 +19,10 @@ export default function AppointmentCard({ appointment, role = 'patient', onActio
     : (appointment.patientEmail || appointment.patientId?.email || appointment.patient?.email || '');
 
   const gradients = [
-    'linear-gradient(135deg, #0ea5e9, #6366f1)',
-    'linear-gradient(135deg, #10b981, #0ea5e9)',
-    'linear-gradient(135deg, #8b5cf6, #ec4899)',
-    'linear-gradient(135deg, #f59e0b, #ef4444)',
+    'linear-gradient(135deg, #0891B2, #0E7490)',
+    'linear-gradient(135deg, #16A34A, #0891B2)',
+    'linear-gradient(135deg, #0284C7, #0891B2)',
+    'linear-gradient(135deg, #0F766E, #16A34A)',
   ];
 
   const formatDate = (d) => {
@@ -75,17 +75,18 @@ export default function AppointmentCard({ appointment, role = 'patient', onActio
           style={{
             marginTop: '10px',
             padding: '10px 12px',
-            borderRadius: '8px',
-            background: 'rgba(14, 165, 233, 0.08)',
-            border: '1px solid rgba(14, 165, 233, 0.2)',
-            fontSize: '0.8rem',
+            borderRadius: '10px',
+            background: 'var(--bg-tertiary)',
+            border: '1px solid var(--surface-border)',
+            fontSize: '0.82rem',
+            color: 'var(--text-secondary)',
             display: 'flex',
             flexWrap: 'wrap',
             gap: '10px',
           }}
         >
-          <span style={{ fontWeight: 600, color: 'var(--primary-light)', width: '100%' }}>
-            🩺 Patient Medical Summary:
+          <span style={{ fontWeight: 700, color: 'var(--primary)', width: '100%', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <FiHeart size={14} /> Patient Medical Summary
           </span>
           {medHist.bloodGroup && <span><strong>Blood:</strong> {medHist.bloodGroup}</span>}
           {medHist.weight && <span><strong>Weight:</strong> {medHist.weight}</span>}
@@ -110,11 +111,9 @@ export default function AppointmentCard({ appointment, role = 'patient', onActio
           {status === 'approved' && (
             <button
               className="btn btn-secondary btn-sm"
-              style={{ background: 'linear-gradient(135deg, #10b981, #0ea5e9)', border: 'none', color: '#fff' }}
               onClick={() => onAction('join_video', appointment._id || appointment.id, appointment)}
             >
-              <FiVideo size={14} style={{ marginRight: '5px', verticalAlign: 'middle' }} />
-              Join Video Call
+              <FiVideo size={14} /> Join Video Call
             </button>
           )}
           {role === 'doctor' && status === 'approved' && (
@@ -128,7 +127,7 @@ export default function AppointmentCard({ appointment, role = 'patient', onActio
                 className="btn btn-primary btn-sm"
                 onClick={() => onAction('write_prescription', appointment._id || appointment.id, appointment)}
               >
-                ✍️ Write Digital Rx
+                <FiEdit3 size={14} /> Write Digital Rx
               </button>
               <input 
                 type="file" 
@@ -145,17 +144,17 @@ export default function AppointmentCard({ appointment, role = 'patient', onActio
                 className="btn btn-outline btn-sm" 
                 onClick={() => document.getElementById(`upload-${appointment._id || appointment.id}`).click()}
               >
-                Upload File
+                <FiUpload size={14} /> Upload File
               </button>
             </>
           )}
           {role === 'doctor' && (status === 'pending' || status === 'approved' || status === 'completed') && (
             <button
               className="btn btn-outline btn-sm"
-              style={{ borderColor: 'rgba(16, 185, 129, 0.5)', color: '#10b981' }}
+              style={{ borderColor: 'var(--secondary)', color: 'var(--secondary)' }}
               onClick={() => onAction('view_vault', appointment._id || appointment.id, appointment)}
             >
-              🧪 ABDM Lab Vault
+              <FiShield size={14} /> ABDM Lab Vault
             </button>
           )}
           {role === 'patient' && (status === 'pending' || status === 'approved') && (
@@ -166,10 +165,10 @@ export default function AppointmentCard({ appointment, role = 'patient', onActio
           {role === 'patient' && status === 'completed' && (
             <button
               className="btn btn-outline btn-sm"
-              style={{ borderColor: 'rgba(245, 158, 11, 0.5)', color: '#fbbf24' }}
+              style={{ borderColor: 'var(--warning)', color: 'var(--warning)' }}
               onClick={() => onAction('rate_doctor', appointment._id || appointment.id, appointment)}
             >
-              ⭐ Rate Doctor
+              <FiStar size={14} /> Rate Doctor
             </button>
           )}
           {status === 'completed' && (

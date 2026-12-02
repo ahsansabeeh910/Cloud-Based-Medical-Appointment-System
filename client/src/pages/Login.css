@@ -33,7 +33,7 @@
 .login-bg .hero-orb-2 {
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, #6366f1, transparent 70%);
+  background: radial-gradient(circle, #0891B2, transparent 70%);
   bottom: -100px;
   left: -100px;
   animation: blobMove 25s ease-in-out infinite reverse;

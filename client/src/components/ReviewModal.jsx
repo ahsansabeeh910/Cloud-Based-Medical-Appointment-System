@@ -42,7 +42,7 @@ export default function ReviewModal({ appointment, onClose, onSuccess }) {
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(15, 23, 42, 0.82)',
+        background: 'var(--modal-backdrop)',
         backdropFilter: 'blur(6px)',
         display: 'flex',
         alignItems: 'center',
@@ -57,7 +57,9 @@ export default function ReviewModal({ appointment, onClose, onSuccess }) {
           width: '100%',
           maxWidth: '480px',
           padding: '26px',
-          border: '1px solid rgba(245, 158, 11, 0.4)',
+          border: '1.5px solid var(--primary)',
+          background: 'var(--surface)',
+          boxShadow: 'var(--shadow-xl)',
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
@@ -88,17 +90,17 @@ export default function ReviewModal({ appointment, onClose, onSuccess }) {
                       background: 'none',
                       border: 'none',
                       cursor: 'pointer',
-                      color: active ? '#f59e0b' : 'rgba(255,255,255,0.25)',
+                      color: active ? 'var(--warning)' : 'var(--surface-border)',
                       transform: active ? 'scale(1.12)' : 'scale(1)',
                       transition: 'all 0.15s ease',
                     }}
                   >
-                    <FiStar size={32} fill={active ? '#f59e0b' : 'none'} />
+                    <FiStar size={32} fill={active ? 'var(--warning)' : 'none'} />
                   </button>
                 );
               })}
             </div>
-            <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#fbbf24' }}>
+            <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--warning)' }}>
               {rating === 5
                 ? 'Excellent Care (5/5)'
                 : rating === 4

@@ -98,7 +98,7 @@ export default function PatientDashboard() {
     <div className="dashboard-page page">
       <div className="container">
         <div className="dashboard-welcome glass-card animate-fadeInUp">
-          <h1>Welcome back, <span className="gradient-text">{user?.name || 'Patient'}</span>! 👋</h1>
+          <h1>Welcome back, <span className="gradient-text">{user?.name || 'Patient'}</span></h1>
           <p>Here's an overview of your healthcare activity</p>
         </div>
 

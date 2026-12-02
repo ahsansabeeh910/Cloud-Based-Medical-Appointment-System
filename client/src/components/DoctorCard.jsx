@@ -25,11 +25,11 @@ export default function DoctorCard({ doctor, index = 0 }) {
   };
 
   const gradients = [
-    'linear-gradient(135deg, #0ea5e9, #6366f1)',
-    'linear-gradient(135deg, #10b981, #0ea5e9)',
-    'linear-gradient(135deg, #8b5cf6, #ec4899)',
-    'linear-gradient(135deg, #f59e0b, #ef4444)',
-    'linear-gradient(135deg, #6366f1, #8b5cf6)',
+    'linear-gradient(135deg, #0891B2, #0E7490)',
+    'linear-gradient(135deg, #16A34A, #0891B2)',
+    'linear-gradient(135deg, #0284C7, #0891B2)',
+    'linear-gradient(135deg, #0F766E, #0891B2)',
+    'linear-gradient(135deg, #0E7490, #15803D)',
   ];
 
   const isAvailable = doctor.isAvailable !== false && doctor.available !== false;
@@ -56,16 +56,16 @@ export default function DoctorCard({ doctor, index = 0 }) {
             <h3 className="doctor-card-name" style={{ margin: 0 }}>{doctor.name}</h3>
             <span
               style={{
-                fontSize: '0.7rem',
-                padding: '2px 8px',
+                fontSize: '0.72rem',
+                padding: '2px 9px',
                 borderRadius: '999px',
-                fontWeight: 600,
-                background: isAvailable ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.18)',
-                color: isAvailable ? '#10b981' : '#f59e0b',
-                border: `1px solid ${isAvailable ? 'rgba(16, 185, 129, 0.35)' : 'rgba(245, 158, 11, 0.35)'}`,
+                fontWeight: 700,
+                background: isAvailable ? 'var(--success-bg)' : 'var(--warning-bg)',
+                color: isAvailable ? 'var(--success-light)' : 'var(--warning-light)',
+                border: `1px solid ${isAvailable ? 'rgba(21, 128, 61, 0.28)' : 'rgba(180, 83, 9, 0.28)'}`,
               }}
             >
-              {isAvailable ? '● Available' : '● On Leave'}
+              {isAvailable ? 'Available' : 'On Leave'}
             </span>
           </div>
           <p className="doctor-card-specialization">{doctor.specialization}</p>

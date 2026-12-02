@@ -24,7 +24,7 @@
   gap: var(--space-2);
   margin-bottom: var(--space-6);
   padding: 4px;
-  background: rgba(255,255,255,0.03);
+  background: var(--surface-subtle);
   border: 1px solid var(--surface-border);
   border-radius: var(--radius-lg);
   width: fit-content;
@@ -42,7 +42,7 @@
 
 .history-tab:hover {
   color: var(--text-secondary);
-  background: rgba(255,255,255,0.04);
+  background: var(--surface-active);
 }
 
 .history-tab.active {

@@ -177,7 +177,7 @@ export default function DoctorDashboard() {
           style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}
         >
           <div>
-            <h1>Good morning, <span className="gradient-text-secondary">{user?.name || 'Doctor'}</span>! 🩺</h1>
+            <h1>Good morning, <span className="gradient-text-secondary">{user?.name || 'Doctor'}</span></h1>
             <p>Here's your practice overview for today</p>
           </div>
           <div
@@ -185,16 +185,16 @@ export default function DoctorDashboard() {
               display: 'flex',
               alignItems: 'center',
               gap: '12px',
-              background: isAvailable ? 'rgba(16, 185, 129, 0.12)' : 'rgba(245, 158, 11, 0.12)',
-              border: `1px solid ${isAvailable ? 'rgba(16, 185, 129, 0.35)' : 'rgba(245, 158, 11, 0.35)'}`,
+              background: isAvailable ? 'var(--success-bg)' : 'var(--warning-bg)',
+              border: `1px solid ${isAvailable ? 'var(--secondary)' : 'var(--warning)'}`,
               padding: '10px 16px',
               borderRadius: '12px',
             }}
           >
             <div>
-              <div style={{ fontSize: '0.75rem', opacity: 0.75 }}>Practice Status</div>
-              <div style={{ fontWeight: 700, color: isAvailable ? '#10b981' : '#f59e0b' }}>
-                {isAvailable ? '🟢 Available for Bookings' : '🟠 On Leave / Busy'}
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>Practice Status</div>
+              <div style={{ fontWeight: 700, color: isAvailable ? 'var(--success-light)' : 'var(--warning-light)' }}>
+                {isAvailable ? 'Available for Bookings' : 'On Leave / Busy'}
               </div>
             </div>
             <button

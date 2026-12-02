@@ -18,7 +18,7 @@
 
 .slot-picker-date input[type="date"] {
   padding: var(--space-3) var(--space-4);
-  background: rgba(255,255,255,0.04);
+  background: var(--surface-active);
   border: 1px solid var(--surface-border);
   border-radius: var(--radius-md);
   color: var(--text-primary);
@@ -61,7 +61,7 @@
   font-weight: 500;
   border-radius: var(--radius-md);
   border: 1px solid var(--surface-border);
-  background: rgba(255,255,255,0.03);
+  background: var(--surface-subtle);
   color: var(--text-secondary);
   cursor: pointer;
   transition: all var(--transition-base);

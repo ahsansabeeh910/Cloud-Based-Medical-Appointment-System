@@ -143,14 +143,14 @@ export default function DoctorSearch() {
               style={{
                 padding: '18px 24px',
                 marginBottom: '20px',
-                borderLeft: '4px solid #10b981',
-                background: 'rgba(16, 185, 129, 0.08)',
+                borderLeft: '4px solid var(--secondary)',
+                background: 'var(--success-bg)',
               }}
             >
-              <h3 style={{ margin: '0 0 6px 0', color: '#10b981' }}>
-                💡 Recommended Available Specialists You Can Book Right Now
+              <h3 style={{ margin: '0 0 6px 0', color: 'var(--success-light)' }}>
+                Recommended Available Specialists You Can Book Right Now
               </h3>
-              <p style={{ margin: 0, fontSize: '0.9rem', opacity: 0.85 }}>
+              <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
                 The specialist you searched for is currently on leave or unavailable. Here are other verified doctors and specialists who are online and accepting appointments today:
               </p>
             </div>

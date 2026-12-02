@@ -18,13 +18,13 @@
   padding: var(--space-4);
   font-weight: 600;
   color: var(--text-secondary);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--surface-border-subtle);
   background: rgba(0, 0, 0, 0.2);
 }
 
 .admin-users-table td {
   padding: var(--space-4);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--surface-border-subtle);
   vertical-align: middle;
 }
 
@@ -33,7 +33,7 @@
 }
 
 .admin-users-table tr:hover td {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-subtle);
 }
 
 .user-name-cell {

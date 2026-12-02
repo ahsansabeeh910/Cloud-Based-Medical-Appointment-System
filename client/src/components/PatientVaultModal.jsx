@@ -42,7 +42,7 @@ export default function PatientVaultModal({ appointment, onClose }) {
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(15, 23, 42, 0.84)',
+        background: 'var(--modal-backdrop)',
         backdropFilter: 'blur(6px)',
         display: 'flex',
         alignItems: 'center',
@@ -59,7 +59,9 @@ export default function PatientVaultModal({ appointment, onClose }) {
           maxHeight: '88vh',
           overflowY: 'auto',
           padding: '26px',
-          border: '1px solid rgba(16, 185, 129, 0.35)',
+          background: 'var(--surface)',
+          border: '1.5px solid var(--secondary)',
+          boxShadow: 'var(--shadow-xl)',
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
@@ -80,31 +82,31 @@ export default function PatientVaultModal({ appointment, onClose }) {
         {loading ? (
           <p style={{ opacity: 0.75 }}>Verifying ABDM patient consent & fetching AWS S3 vault...</p>
         ) : !vaultState?.consented ? (
-          <div
-            style={{
-              padding: '22px',
-              borderRadius: '12px',
-              background: 'rgba(245, 158, 11, 0.12)',
-              border: '1px solid rgba(245, 158, 11, 0.4)',
-              textAlign: 'center',
-            }}
-          >
-            <FiLock size={32} style={{ color: '#f59e0b', marginBottom: '10px' }} />
-            <h4 style={{ margin: '0 0 6px 0', color: '#fbbf24' }}>ABDM Patient Consent Required</h4>
-            <p style={{ margin: 0, fontSize: '0.88rem', opacity: 0.85 }}>
-              {patientName} has not yet granted you access to their S3 Lab Reports Vault & Longitudinal Vitals History.
-              Ask the patient to toggle <strong>Grant Access</strong> under <em>Profile → ABDM Consent</em>.
-            </p>
-          </div>
+            <div
+              style={{
+                padding: '22px',
+                borderRadius: '12px',
+                background: 'var(--warning-bg)',
+                border: '1px solid rgba(180, 83, 9, 0.35)',
+                textAlign: 'center',
+              }}
+            >
+              <FiLock size={32} style={{ color: 'var(--warning)', marginBottom: '10px', marginInline: 'auto' }} />
+              <h4 style={{ margin: '0 0 6px 0', color: 'var(--warning-light)' }}>ABDM Patient Consent Required</h4>
+              <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                {patientName} has not yet granted you access to their S3 Lab Reports Vault & Longitudinal Vitals History.
+                Ask the patient to toggle <strong>Grant Access</strong> under <em>Profile → ABDM Consent</em>.
+              </p>
+            </div>
         ) : (
           <div>
             {/* Longitudinal Vitals Snapshot */}
             <div style={{ marginBottom: '18px' }}>
-              <h4 style={{ margin: '0 0 8px 0', fontSize: '0.92rem', color: '#38bdf8' }}>
-                <FiActivity style={{ verticalAlign: 'middle', marginRight: '6px' }} /> Recent Longitudinal Vitals
+              <h4 style={{ margin: '0 0 8px 0', fontSize: '0.94rem', color: 'var(--primary)' }}>
+                <FiActivity style={{ display: 'inline', verticalAlign: 'middle', marginRight: '6px' }} /> Recent Longitudinal Vitals
               </h4>
               {(vaultState.data.vitalsLog || []).length === 0 ? (
-                <p style={{ fontSize: '0.84rem', opacity: 0.7 }}>No timestamped vitals logged by patient yet.</p>
+                <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>No timestamped vitals logged by patient yet.</p>
               ) : (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px' }}>
                   {vaultState.data.vitalsLog.slice(-4).reverse().map((v, i) => (
@@ -113,12 +115,13 @@ export default function PatientVaultModal({ appointment, onClose }) {
                       style={{
                         padding: '10px',
                         borderRadius: '8px',
-                        background: 'rgba(15, 23, 42, 0.55)',
-                        border: '1px solid rgba(255,255,255,0.08)',
-                        fontSize: '0.78rem',
+                        background: 'var(--surface-subtle)',
+                        border: '1px solid var(--surface-border)',
+                        fontSize: '0.8rem',
+                        color: 'var(--text-primary)',
                       }}
                     >
-                      <div style={{ opacity: 0.65, marginBottom: '4px' }}>{new Date(v.recordedAt).toLocaleDateString()}</div>
+                      <div style={{ color: 'var(--text-muted)', marginBottom: '4px' }}>{new Date(v.recordedAt).toLocaleDateString()}</div>
                       {v.systolic && <div><strong>BP:</strong> {v.systolic}/{v.diastolic} mmHg</div>}
                       {v.heartRate && <div><strong>HR:</strong> {v.heartRate} bpm</div>}
                       {v.bloodSugar && <div><strong>Sugar:</strong> {v.bloodSugar} mg/dL</div>}
@@ -131,11 +134,11 @@ export default function PatientVaultModal({ appointment, onClose }) {
 
             {/* Uploaded S3 Lab Reports */}
             <div>
-              <h4 style={{ margin: '0 0 8px 0', fontSize: '0.92rem', color: '#10b981' }}>
-                <FiFileText style={{ verticalAlign: 'middle', marginRight: '6px' }} /> Patient Lab Reports Vault (AWS S3)
+              <h4 style={{ margin: '0 0 8px 0', fontSize: '0.94rem', color: 'var(--secondary)' }}>
+                <FiFileText style={{ display: 'inline', verticalAlign: 'middle', marginRight: '6px' }} /> Patient Lab Reports Vault (AWS S3)
               </h4>
               {(vaultState.data.labReports || []).length === 0 ? (
-                <p style={{ fontSize: '0.84rem', opacity: 0.7 }}>No lab reports uploaded by this patient.</p>
+                <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>No lab reports uploaded by this patient.</p>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {vaultState.data.labReports.map((rep) => (
@@ -144,8 +147,8 @@ export default function PatientVaultModal({ appointment, onClose }) {
                       style={{
                         padding: '10px 14px',
                         borderRadius: '8px',
-                        background: 'rgba(15, 23, 42, 0.55)',
-                        border: '1px solid rgba(255,255,255,0.1)',
+                        background: 'var(--surface-subtle)',
+                        border: '1px solid var(--surface-border)',
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',

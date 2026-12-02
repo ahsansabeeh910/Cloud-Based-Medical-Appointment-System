@@ -256,7 +256,7 @@ export default function DigitalPrescriptionModal({ appointment, onClose, onSucce
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(15, 23, 42, 0.82)',
+        background: 'var(--modal-backdrop)',
         backdropFilter: 'blur(6px)',
         display: 'flex',
         alignItems: 'center',
@@ -273,7 +273,9 @@ export default function DigitalPrescriptionModal({ appointment, onClose, onSucce
           maxHeight: '92vh',
           overflowY: 'auto',
           padding: '26px',
-          border: '1px solid rgba(14, 165, 233, 0.35)',
+          background: 'var(--surface)',
+          border: '1.5px solid var(--primary)',
+          boxShadow: 'var(--shadow-xl)',
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
@@ -312,13 +314,13 @@ export default function DigitalPrescriptionModal({ appointment, onClose, onSucce
             padding: '12px 14px',
             borderRadius: '10px',
             marginBottom: '14px',
-            background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(14, 165, 233, 0.12))',
-            border: '1px solid rgba(99, 102, 241, 0.35)',
+            background: 'var(--bg-tertiary)',
+            border: '1px solid var(--surface-border)',
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
-            <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#a5b4fc' }}>
-              🎙️ Ambient Voice-to-Prescription Clinical Scribe
+            <div style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--primary)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <FiMic size={15} /> Ambient Voice-to-Prescription Clinical Scribe
             </div>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               <button
@@ -364,9 +366,10 @@ export default function DigitalPrescriptionModal({ appointment, onClose, onSucce
             padding: '10px 14px',
             borderRadius: '8px',
             marginBottom: '14px',
-            background: recordedAllergies ? 'rgba(245, 158, 11, 0.12)' : 'rgba(14, 165, 233, 0.08)',
-            border: `1px solid ${recordedAllergies ? 'rgba(245, 158, 11, 0.35)' : 'rgba(14, 165, 233, 0.2)'}`,
-            fontSize: '0.82rem',
+            background: recordedAllergies ? 'var(--warning-bg)' : 'var(--surface-subtle)',
+            border: `1px solid ${recordedAllergies ? 'rgba(180, 83, 9, 0.35)' : 'var(--surface-border)'}`,
+            fontSize: '0.84rem',
+            color: 'var(--text-primary)',
             display: 'flex',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
@@ -375,7 +378,7 @@ export default function DigitalPrescriptionModal({ appointment, onClose, onSucce
         >
           <div>
             <strong>Patient Allergies on File:</strong>{' '}
-            <span style={{ color: recordedAllergies ? '#fbbf24' : '#10b981', fontWeight: 700 }}>
+            <span style={{ color: recordedAllergies ? 'var(--warning-light)' : 'var(--success)', fontWeight: 700 }}>
               {recordedAllergies || 'None reported'}
             </span>
           </div>
@@ -391,12 +394,12 @@ export default function DigitalPrescriptionModal({ appointment, onClose, onSucce
               padding: '14px 16px',
               borderRadius: '10px',
               marginBottom: '16px',
-              background: 'rgba(239, 68, 68, 0.16)',
-              border: '1px solid #ef4444',
-              color: '#fca5a5',
+              background: 'var(--error-bg)',
+              border: '1.5px solid var(--error)',
+              color: 'var(--error-light)',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, color: '#ef4444', marginBottom: '6px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, color: 'var(--error)', marginBottom: '6px' }}>
               <FiAlertTriangle size={18} /> CLINICAL DRUG-ALLERGY INTERACTION ALERT!
             </div>
             <ul style={{ margin: '0 0 10px 18px', padding: 0, fontSize: '0.85rem' }}>
@@ -406,7 +409,7 @@ export default function DigitalPrescriptionModal({ appointment, onClose, onSucce
                 </li>
               ))}
             </ul>
-            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', cursor: 'pointer', color: '#fff' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.84rem', cursor: 'pointer', color: 'var(--text-primary)', fontWeight: 600 }}>
               <input
                 type="checkbox"
                 checked={overrideAllergyWarning}
