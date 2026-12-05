@@ -1,22 +1,80 @@
-# Credentials & Secrets (CRITICAL)
-mediconnect.pem
-**/*.pem
+# ==============================================================================
+# MediConnect — Hardened .gitignore (Strict Zero Secret / API Leak Protection)
+# ==============================================================================
+
+# --- Environment Variables & Secrets (CRITICAL) ---
+.env
+.env.*
 **/.env
 **/.env.*
+!.env.example
+!**/.env.example
 
-# Node.js
+# --- SSH Keys, Certificates & Cloud Credentials (CRITICAL) ---
+*.pem
+**/*.pem
+*.ppk
+**/*.ppk
+*.key
+**/*.key
+*.crt
+*.p12
+*.pfx
+mediconnect.pem
+id_rsa*
+id_ed25519*
+*credentials*.csv
+*accessKeys*.csv
+*access_keys*.csv
+my-app-user_*.csv
+.aws/
+aws-exports.js
+secrets/
+*.secret
+
+# --- Dependencies ---
 node_modules/
-npm-debug.log
-yarn-error.log
+**/node_modules/
+.pnp
+.pnp.js
 
-# Build Outputs
+# --- Production Build Outputs & Archives ---
 dist/
+**/dist/
 build/
+**/build/
 *.tar.gz
+*.zip
+project.tar.gz
 
-# System Files
+# --- Logs & Runtime ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pm2/
+pids/
+*.pid
+*.seed
+
+# --- Local Working Copies, Demos & Reports ---
+MediConnect-v2-NextLevel/
+ui_ux_pro_max_demo/
+final report/
+*.docx
+*.pdf
+tmp/
+temp/
+.cache/
+
+# --- IDE & OS Metadata ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
 .DS_Store
 Thumbs.db
-*.csv
-my-app-user_accessKeys.csv
-my-app-user_credentials.csv
+desktop.ini
